@@ -1,0 +1,34 @@
+using System.Runtime.CompilerServices;
+using UnityEngine;
+
+public class doorcontroler : MonoBehaviour
+{
+    Animator animator; 
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+      animator = GetComponent<Animator>();
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+    }
+    private void OnTriggerEnter(Collider other)
+    {
+        if ((other.tag == "Player"))
+        {
+            Debug.Log("Player entered the door trigger.");
+            // Tutaj możesz dodać kod, który ma się wykonać, gdy gracz wejdzie w trigger drzwi.
+            animator.SetTrigger("Door_Open");
+        }
+    }
+        private void OnTriggerExit(Collider other)
+        {
+        if (other.tag == "Player")
+        { 
+        animator.SetTrigger("Door_Close");
+        }
+    }
+    
+}
